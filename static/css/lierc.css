@@ -17,6 +17,9 @@ body {
 body {
   margin: 0;
   padding: 0;
+  /* the theme's light or dark: scrollbars (always drawn on Windows, where
+     they'd otherwise be light on a dark theme) and native controls */
+  color-scheme: var(--color-scheme);
   text-rendering: optimizeLegibility;
   font-size: calc(16px * var(--text-scale));
   overflow-x: hidden;
@@ -146,6 +149,9 @@ div.flex-wrap {
 .flex-wrap-left {
   width: 250px;
   flex-shrink: 0;
+  /* the sidebar's own scrollbar: its muted colour on its background, in
+     every theme (the sidebar is dark in most light themes) */
+  scrollbar-color: var(--sidebar-muted) transparent;
   display: flex;
   flex-direction: column;
   background: var(--white);

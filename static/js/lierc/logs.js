@@ -259,8 +259,9 @@ export class Logs {
       }
       catch (err) {
         if (search == this.searches) {
-          // the API's own message ("Search at most 31 days at a time"), or
-          // a generic one when the request itself failed
+          // the API's own message (a bad date or time zone, or "This
+          // search took too long…"), or a generic one when the request
+          // itself failed (a 5xx: the API's text isn't for users)
           const msg = String(err).match(/^API Error: ([^\[].*)$/);
           this.status.textContent = msg ? msg[1] : "Search failed";
         }

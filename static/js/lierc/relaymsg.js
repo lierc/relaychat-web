@@ -4,11 +4,13 @@ export const RelayMsg = {
   /* Chat platform allowlist
    *
    * Keys are case-insensitive suffixes to be matched after the RELAYMSG discriminator character,
-   * and values are Font Awesome icon names. For example, `discord: "discord"` matches a nickname
-   * like "foo/Discord" and replaces "/Discord" with `<i class="fa-discord"></i>`. */
+   * and values are a Font Awesome style ("brands" or "solid") and icon name. For example,
+   * `discord: { style: "brands", icon: "discord" }` matches a nickname like "foo/Discord" and
+   * replaces "/Discord" with `<i class="fa-brands fa-discord"></i>`. */
   platforms: {
-    discord: "discord",
-    slack:   "slack"
+    discord:   { style: "brands", icon: "discord" },
+    slack:     { style: "brands", icon: "slack" },
+    minecraft: { style: "solid",  icon: "cube" }
   }
 };
 
@@ -28,18 +30,19 @@ RelayMsg.parse = function(nick) {
   if (!Object.hasOwn(RelayMsg.platforms, key))
     return null;
 
-  const icon = RelayMsg.platforms[key];
+  const { style, icon } = RelayMsg.platforms[key];
 
   return {
     name: nick.substring(0, i),
     platform: platform,
+    style: style,
     icon: icon
   };
 };
 
 RelayMsg.icon = function(relay) {
   const el = document.createElement('I');
-  el.classList.add('nick-platform', 'fa-brands', `fa-${relay.icon}`);
+  el.classList.add('nick-platform', `fa-${relay.style}`, `fa-${relay.icon}`);
   el.setAttribute('title', relay.platform);
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', relay.platform);

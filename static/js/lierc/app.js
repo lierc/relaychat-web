@@ -209,6 +209,12 @@ export class App {
       }
     });
     this.notify = new Notifier(this);
+    // a notification clicked: the service worker asks to open its
+    // conversation
+    navigator.serviceWorker?.addEventListener("message", (e) => {
+      if (e.data?.type == "open")
+        this.open_conversation(e.data.connection, e.data.name);
+    });
   }
 
   set_connected(conn_id, status, message) {
@@ -1413,6 +1419,20 @@ export class App {
         return;
       }
     }
+  }
+
+  // Opens connection conn_id's conversation name (a notification's): its
+  // panel if there is one, else a new private chat. A channel we're not in,
+  // or an unknown connection, is ignored.
+  open_conversation(conn_id, name) {
+    const conn = this.connections[conn_id];
+    if (!conn || !name)
+      return;
+    const id = App.panel_id(name, conn_id);
+    if (this.panels[id])
+      this.focus_panel(id);
+    else if (!conn.is_channel(name))
+      this.add_panel(name, conn_id, { focus: true });
   }
 
   focus_panel(id) {

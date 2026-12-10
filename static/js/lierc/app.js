@@ -6,6 +6,7 @@ import { Connection } from "./connection.js";
 import { prefill, summary } from "./reply.js";
 import { Emoji } from "./emoji.js";
 import { Favicon, favicon_state } from "./favicon.js";
+import { AppBadge } from "./badge.js";
 import { NETWORKS, network_for } from "./networks.js";
 import { account_mark, nick_card_vars, whox_query } from "./nick-card.js";
 import { share_url } from "./join-link.js";
@@ -94,6 +95,8 @@ export class App {
     // background, which doesn't mark that panel unread (see update_favicon)
     this.background = {unread: false, highlights: 0};
     this.favicon = new Favicon(document.querySelector('link[rel="icon"]'), "/favicon.png");
+    // the installed app's icon shows the favicon's count too
+    this.app_badge = new AppBadge();
     this.default_panel = null;
     this.default_focused = false;
     this.prefs = {};
@@ -884,6 +887,7 @@ export class App {
   update_favicon() {
     const {state, count} = favicon_state(Object.values(this.panels), this.background);
     this.favicon.show(state, count);
+    this.app_badge.show(count);
   }
 
   add_panel(name, connection, opts) {

@@ -4,6 +4,28 @@ function target(m) {
   return m.Message.Direct ? m.Message.Prefix.Name : m.Message.Params[0];
 }
 
+// The app icon's badge: the count the app stores (static/js/lierc/badge.js,
+// same cache and key) plus each push's messages, while no relaychat is open
+// to set it; the app sets it again once it's open.
+var BADGE_CACHE = "relaychat-badge";
+var BADGE_KEY = "/badge-count";
+
+function addToBadge(n) {
+  return caches.open(BADGE_CACHE).then(function(cache) {
+    return cache.match(BADGE_KEY)
+      .then(function(res) { return res ? res.text() : "0"; })
+      .then(function(text) {
+        var count = (parseInt(text, 10) || 0) + n;
+        var shown = self.navigator.setAppBadge
+          ? self.navigator.setAppBadge(count).catch(function() {})
+          : Promise.resolve();
+        return shown.then(function() {
+          return cache.put(BADGE_KEY, new Response(String(count)));
+        });
+      });
+  }).catch(function() {});
+}
+
 self.addEventListener('push', function(event) {
   var data = event.data.json();
   var messages = data.data;
@@ -42,13 +64,14 @@ self.addEventListener('push', function(event) {
     body = "in " + targets.join(", ");
   }
 
-  event.waitUntil(
+  event.waitUntil(Promise.all([
     self.registration.showNotification(title, {
       body: body,
       icon: icon,
       data: url
-    })
-  );
+    }),
+    addToBadge(count)
+  ]));
 });
 
 self.addEventListener('notificationclick', function(event) {

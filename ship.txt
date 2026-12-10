@@ -43,6 +43,7 @@ static/js/lierc/api.js
 static/js/lierc/app.js
 static/js/lierc/auth.js
 static/js/lierc/avatar.js
+static/js/lierc/badge.js
 static/js/lierc/image-proxy.js
 static/js/lierc/channel.js
 static/js/lierc/collapse.js

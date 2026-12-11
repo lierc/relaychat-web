@@ -515,7 +515,6 @@ export class App {
       const el = Render(message);
       panel.append(el);
       panel.resolve_replies([el]);
-      this.update_title(true);
       if (from)
         this.note_background(panel, true);
 
@@ -549,7 +548,6 @@ export class App {
       if (html) {
         panel.append(html);
         panel.resolve_replies([html]);
-        this.update_title(true);
         if (message.Prefix.Name != this.connections[conn].nick)
           this.note_background(panel, message.Highlight);
 
@@ -1064,15 +1062,11 @@ export class App {
     this.update_title();
   }
 
-  update_title(highlight) {
+  // The page title: the focused panel's name. It doesn't change as messages
+  // arrive (the favicon shows what's unread), so a pinned tab isn't marked.
+  update_title() {
     if (!this.focused) return;
-    let name = this.focused.name;
-
-    if (!this.window_focused && highlight) {
-      name = `*${name}`;
-    }
-
-    this.elem.title.textContent = name;
+    this.elem.title.textContent = this.focused.name;
   }
 
   // Shares the channel panel's join link: the share sheet where there is

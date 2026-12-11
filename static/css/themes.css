@@ -636,7 +636,7 @@ body.slack-dark {
   --topic-bg: #1a1d21;
   --nicks-toggle-bg: #1a1d21;
   --nicks-toggle-icon: #ababad;   /* the ⋮ that shows the nick list */
-  --foot-bg: #111214;                 /* the input area: darker than the messages (the sidebar is too close) */
+  --foot-bg: var(--sidebar-bg);       /* the input area: darker than the messages, no darker than the sidebar (its colour) */
   --link: #1d9bd1;
   --link-visited: #1d9bd1;
   --info-bg: #222529;

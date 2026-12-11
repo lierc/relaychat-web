@@ -1935,6 +1935,9 @@ ol.no-reply li.message .message-reply {
   bottom: 0px;
   position: relative;
   background: var(--foot-bg);
+  /* the user bar's top border, carried on across (app.js align_user_bar
+     lines the two up) */
+  border-top: 1px solid var(--sidebar-hover);
 }
 
 /* the outline around the input, with the emoji and upload buttons

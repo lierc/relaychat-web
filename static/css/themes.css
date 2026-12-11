@@ -299,13 +299,13 @@ body.solarized {
   --topic-bg: transparent;
   --nicks-toggle-bg: var(--white);
   --nicks-toggle-icon: var(--magenta);   /* the ⋮ that shows the nick list */
-  --foot-bg: transparent;
+  --foot-bg: var(--grey-eee);         /* the input area: darker than the messages */
   --link: var(--blue);
   --link-visited: var(--violet);
   --info-bg: var(--grey-eee);                 /* /info and server lines */
   --info-text: var(--grey-333);
 
-  --input-bg: transparent;
+  --input-bg: var(--panel-bg);        /* the message box: the messages' colour, against the darker input area */
   --input-border: var(--border);
   --input-focus-border: var(--focus-border);
   --input-focus-ring: var(--focus-ring);
@@ -465,13 +465,13 @@ body.solarized-dark {
   --topic-bg: var(--base03);
   --nicks-toggle-bg: var(--base03);
   --nicks-toggle-icon: var(--magenta);   /* the ⋮ that shows the nick list */
-  --foot-bg: transparent;
+  --foot-bg: var(--base03);           /* the input area: darker than the messages (the sidebar's) */
   --link: var(--blue);
   --link-visited: var(--violet);
   --info-bg: var(--grey-eee);                 /* /info and server lines */
   --info-text: var(--grey-333);
 
-  --input-bg: transparent;
+  --input-bg: var(--panel-bg);        /* the message box: the messages' colour, against the darker input area */
   --input-border: var(--base01);
   --input-focus-border: var(--base0);
   --input-focus-ring: var(--base0);
@@ -551,13 +551,13 @@ body.slack {
   --topic-bg: #fff;
   --nicks-toggle-bg: #fff;
   --nicks-toggle-icon: #616061;   /* the ⋮ that shows the nick list */
-  --foot-bg: transparent;
+  --foot-bg: var(--grey-eee);         /* the input area: darker than the messages */
   --link: #1264a3;
   --link-visited: #1264a3;
   --info-bg: #f8f8f8;
   --info-text: #1d1c1d;
 
-  --input-bg: transparent;
+  --input-bg: var(--panel-bg);        /* the message box: the messages' colour, against the darker input area */
   --input-border: #bbbbbb;
   --input-focus-border: #1d9bd1;
   --input-focus-ring: color-mix(in srgb, #1d9bd1 30%, transparent);
@@ -636,13 +636,13 @@ body.slack-dark {
   --topic-bg: #1a1d21;
   --nicks-toggle-bg: #1a1d21;
   --nicks-toggle-icon: #ababad;   /* the ⋮ that shows the nick list */
-  --foot-bg: transparent;
+  --foot-bg: #111214;                 /* the input area: darker than the messages (the sidebar is too close) */
   --link: #1d9bd1;
   --link-visited: #1d9bd1;
   --info-bg: #222529;
   --info-text: #d1d2d3;
 
-  --input-bg: transparent;
+  --input-bg: var(--panel-bg);        /* the message box: the messages' colour, against the darker input area */
   --input-border: #565856;
   --input-focus-border: #1d9bd1;
   --input-focus-ring: color-mix(in srgb, #1d9bd1 30%, transparent);
@@ -771,13 +771,13 @@ body.catppuccin-mocha {
   --topic-bg: var(--ctp-mantle);
   --nicks-toggle-bg: var(--ctp-mantle);
   --nicks-toggle-icon: var(--ctp-pink);   /* the ⋮ that shows the nick list */
-  --foot-bg: transparent;
+  --foot-bg: var(--ctp-crust);        /* the input area: darker than the messages (the sidebar's) */
   --link: var(--ctp-blue);
   --link-visited: var(--ctp-lavender);
   --info-bg: var(--ctp-surface0);                 /* /info and server lines */
   --info-text: var(--ctp-subtext1);
 
-  --input-bg: transparent;
+  --input-bg: var(--panel-bg);        /* the message box: the messages' colour, against the darker input area */
   --input-border: var(--ctp-surface1);
   --input-focus-border: var(--ctp-lavender);
   --input-focus-ring: var(--ctp-lavender);

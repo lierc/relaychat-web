@@ -300,6 +300,7 @@ body.solarized {
   --nicks-toggle-bg: var(--white);
   --nicks-toggle-icon: var(--magenta);   /* the ⋮ that shows the nick list */
   --foot-bg: var(--grey-eee);         /* the input area: darker than the messages */
+  --foot-border: var(--border);          /* the input area's top border: light on light themes */
   --link: var(--blue);
   --link-visited: var(--violet);
   --info-bg: var(--grey-eee);                 /* /info and server lines */
@@ -466,6 +467,7 @@ body.solarized-dark {
   --nicks-toggle-bg: var(--base03);
   --nicks-toggle-icon: var(--magenta);   /* the ⋮ that shows the nick list */
   --foot-bg: var(--base03);           /* the input area: darker than the messages (the sidebar's) */
+  --foot-border: var(--sidebar-hover);   /* the user bar's top border, carried on across the input area */
   --link: var(--blue);
   --link-visited: var(--violet);
   --info-bg: var(--grey-eee);                 /* /info and server lines */
@@ -637,6 +639,7 @@ body.slack-dark {
   --nicks-toggle-bg: #1a1d21;
   --nicks-toggle-icon: #ababad;   /* the ⋮ that shows the nick list */
   --foot-bg: var(--sidebar-bg);       /* the input area: darker than the messages, no darker than the sidebar (its colour) */
+  --foot-border: var(--sidebar-hover);   /* the user bar's top border, carried on across the input area */
   --link: #1d9bd1;
   --link-visited: #1d9bd1;
   --info-bg: #222529;
@@ -772,6 +775,7 @@ body.catppuccin-mocha {
   --nicks-toggle-bg: var(--ctp-mantle);
   --nicks-toggle-icon: var(--ctp-pink);   /* the ⋮ that shows the nick list */
   --foot-bg: var(--ctp-crust);        /* the input area: darker than the messages (the sidebar's) */
+  --foot-border: var(--sidebar-hover);   /* the user bar's top border, carried on across the input area */
   --link: var(--ctp-blue);
   --link-visited: var(--ctp-lavender);
   --info-bg: var(--ctp-surface0);                 /* /info and server lines */

@@ -5,6 +5,7 @@ import { privmsg_lines } from "./split.js";
 import { reply_lines } from "./reply.js";
 import { upload_image } from "./upload.js";
 import { open_popover, popover_open } from "./popover.js";
+import { paste_text } from "./paste.js";
 import { LongPress } from "./long-press.js";
 
 export const UIEvents = function(app) {
@@ -651,8 +652,9 @@ export const UIEvents = function(app) {
   });
 
   // A paste into the message box, or with nothing to type in focused, goes
-  // in the message box (an image is uploaded); one into any other field (our
-  // card's, a card's message box, the switcher) is the browser's.
+  // in the message box: its text (paste.js), else an image, uploaded; one
+  // into any other field (our card's, a card's message box, the switcher)
+  // is the browser's.
   document.addEventListener('paste', async (e) => {
     if (app.overlayed())
       return;
@@ -660,12 +662,21 @@ export const UIEvents = function(app) {
     if (field && !field.closest('#input'))
       return;
 
-    e.preventDefault();
-
     const clipboard = (e.clipboardData || e.originalEvent.clipboardData);
+    // text first: a link shared from iOS can come with a preview image,
+    // which isn't what was meant to be pasted
+    const text = paste_text(clipboard);
+    if (text) {
+      e.preventDefault();
+      app.focus_input();
+      document.execCommand("insertText", false, text);
+      return;
+    }
+
     const items = clipboard.items;
     for (const i in items) {
       if (items[i].type && items[i].type.match(/^image\//)) {
+        e.preventDefault();
         const span = document.createElement('SPAN');
         span.classList.add('uploading');
         span.textContent = '[Uploading image...]';
@@ -694,13 +705,7 @@ export const UIEvents = function(app) {
         return;
       }
     }
-
-    app.focus_input();
-    const lines = clipboard.getData("Text").trim().split(/[\r\n]/);
-    const text = lines.map((line) => { return line.trim(); })
-      .filter((line) => { return line.match(/\S/); })
-      .join("\n");
-    document.execCommand("insertText", false, text);
+    // nothing we handle: the browser's own paste
   });
 
   clickTouchEvent(document.querySelector('.flex-wrap-left header'), (e) => {

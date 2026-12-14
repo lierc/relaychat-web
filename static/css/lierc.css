@@ -1036,10 +1036,7 @@ ul.channel-controls li a:hover {
 
 #panel ol {
   margin: 0;
-  /* a little room under the last line, above the input area; inside the
-     list, so the filler (its height) and "at the bottom" (the scroller's
-     end) both count it */
-  padding: 0 0 8px;
+  padding: 0;
   box-sizing: border-box;
   list-style: none;
 
@@ -1567,6 +1564,16 @@ li.event time,
 
 .hide-events .event {
   display: none;
+}
+
+/* a little room under the last row shown, above the input area: in the
+   row, so its hover colour covers it, and inside the list, so the filler
+   (its height) and "at the bottom" (the scroller's end) count it. Which row
+   is last depends on what Hide events and Collapse events hide. */
+body:not(.hide-events):not(.collapse-events) #panel ol > li:nth-last-child(1 of :not(.event-summary)),
+body.collapse-events:not(.hide-events) #panel ol > li:nth-last-child(1 of :not(.folded)),
+.hide-events #panel ol > li:nth-last-child(1 of :not(.event)) {
+  padding-bottom: 8px;
 }
 
 /* collapsed events: a run's summary line, or its rows (the summary is an

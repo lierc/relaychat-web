@@ -1923,13 +1923,21 @@ ol.no-reply li.message .message-reply {
    (#input-box's 5px margin plus this; the line's 1em plus its 5px); the
    user bar's top lines up with it (app.js align_user_bar) */
 /* "Jump to bottom" (app.js update_jump): over the bottom of the messages,
-   centred, while scrolled up */
+   centred, while scrolled up. Its wrap is the scroller's last child, no
+   height, stuck to the view's bottom; above the date separators and the
+   last-read line (z-index 9) */
+#jump-bottom-wrap {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  z-index: 20;
+}
+
 #jump-bottom {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 5;
   padding: 5px 14px;
   border: 1px solid var(--input-border);
   border-radius: 999px;

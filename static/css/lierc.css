@@ -1036,7 +1036,10 @@ ul.channel-controls li a:hover {
 
 #panel ol {
   margin: 0;
-  padding: 0;
+  /* a little room under the last line, above the input area; inside the
+     list, so the filler (its height) and "at the bottom" (the scroller's
+     end) both count it */
+  padding: 0 0 8px;
   box-sizing: border-box;
   list-style: none;
 

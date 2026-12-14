@@ -124,6 +124,7 @@ export class App {
       topic: document.getElementById('topic'),
       filler: document.getElementById('filler'),
       scroll: document.getElementById('panel-scroll'),
+      jump_bottom: document.getElementById('jump-bottom'),
       title: document.getElementsByTagName('title')[0],
       nicks: document.getElementById('nicks'),
       user_bar: document.getElementById('user-bar'),
@@ -144,7 +145,13 @@ export class App {
     if (this.sortable)
       this.make_sortable(this.elem.channels, () => this.save_channel_order());
 
-    setInterval(() => this.check_scroll(), 250);
+    setInterval(() => {
+      this.check_scroll();
+      // the messages change size without scrolling (new ones, media)
+      this.update_jump();
+    }, 250);
+    this.elem.scroll.addEventListener('scroll', () => this.update_jump(), { passive: true });
+    this.elem.jump_bottom.addEventListener('click', () => this.jump_to_bottom());
     setInterval(() => this.ping_server(), PING_INTERVAL);
     setInterval(() => this.render_typing(), 500);
 
@@ -2061,6 +2068,38 @@ export class App {
         select.value = network_for(field("Host").value, field("Port").value)?.name ?? "";
       });
     }
+  }
+
+  // Shows "Jump to bottom" over the bottom of the messages while the
+  // focused panel is scrolled up more than a screen, with how many new
+  // messages arrived meanwhile (panel.new_below); at the bottom it's hidden
+  // and the count starts again.
+  update_jump() {
+    const panel = this.focused;
+    const button = this.elem.jump_bottom;
+    const scroller = this.elem.scroll;
+    if (!panel || !button)
+      return;
+    const below = panel.scroll_bottom();
+    if (below < 5)
+      panel.new_below = 0;
+    const show = below > scroller.clientHeight && !this.overlayed();
+    if (show) {
+      const n = panel.new_below || 0;
+      const text = n ? `${n} new message${n == 1 ? "" : "s"} ↓` : "Jump to bottom ↓";
+      if (button.textContent != text)
+        button.textContent = text;
+    }
+    if (button.hidden == show)
+      button.hidden = !show;
+  }
+
+  jump_to_bottom() {
+    const scroller = this.elem.scroll;
+    if (this.focused)
+      this.focused.new_below = 0;
+    scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+    this.focus_input();
   }
 
   check_scroll(focus) {

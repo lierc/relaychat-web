@@ -1922,6 +1922,40 @@ ol.no-reply li.message .message-reply {
 /* as much room above the input box as the typing line leaves below it
    (#input-box's 5px margin plus this; the line's 1em plus its 5px); the
    user bar's top lines up with it (app.js align_user_bar) */
+/* "Jump to bottom" (app.js update_jump): over the bottom of the messages,
+   centred, while scrolled up */
+#jump-bottom {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 5px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--panel-bg);
+  color: var(--panel-text);
+  font: inherit;
+  font-size: calc(13px * var(--text-scale));
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  animation: jump-bottom-in 0.15s ease-out;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--link);
+  }
+}
+
+@keyframes jump-bottom-in {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+}
+
 #foot {
   display: flex;
   flex-shrink: 0;

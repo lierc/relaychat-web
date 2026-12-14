@@ -248,6 +248,7 @@ export class Panel {
   }
 
   focus() {
+    this.new_below = 0;
     if (this.ignore_events)
       this.elem.body.classList.add('hide-events');
     else
@@ -768,7 +769,15 @@ export class Panel {
         }
       };
 
-      this.is_scrolled() ? this.scroll(append) :  append();
+      if (this.is_scrolled()) {
+        this.scroll(append);
+      }
+      else {
+        append();
+        // arrived below while scrolled up: "Jump to bottom" counts them
+        if (el.classList.contains("message") && !el.classList.contains("self"))
+          this.new_below = (this.new_below || 0) + 1;
+      }
     }
     else {
       el.innerHTML = '';

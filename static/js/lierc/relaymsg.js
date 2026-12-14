@@ -10,7 +10,7 @@ export const RelayMsg = {
   platforms: {
     discord:   { style: "brands", icon: "discord" },
     slack:     { style: "brands", icon: "slack" },
-    minecraft: { style: "solid",  icon: "cube" }
+    minecraft: { style: "solid",  icon: "pickaxe" }
   }
 };
 

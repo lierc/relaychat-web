@@ -807,21 +807,48 @@ export class Panel {
     this.elem.filler.style.height = `${Math.max(0, scroll - chat)}px`;
   }
 
+  // Runs cb, which changes the list (rows added, media loaded), keeping the
+  // view where it was: at the bottom if it was there (within 5px), else with
+  // the first row in view where it was. Keeping the distance from the
+  // bottom instead would move what's being read whenever something below
+  // it grows: an image or embed loading after the reader scrolled up.
   scroll(cb) {
     const nested = this.scrolling;
     if (! nested) {
       this.scroll_jump = this.scroll_bottom();
+      this.scroll_anchor = this.focused && this.scroll_jump > 5 ? this.view_anchor() : null;
       this.scrolling = true;
     }
 
     if (cb) cb();
     if (!nested) {
       if (this.focused) {
-        this.scroll_bottom(this.scroll_jump);
         this.resize_filler();
+        const a = this.scroll_anchor;
+        if (a && a.el.isConnected)
+          this.set_scroll_top(this.scroller.scrollTop + (this.row_top(a.el) - a.top));
+        else
+          this.scroll_bottom(this.scroll_jump);
       }
+      this.scroll_anchor = null;
       this.scrolling = false;
     }
+  }
+
+  // The first row in view and its top, relative to the scroller's, or
+  // null when there's none.
+  view_anchor() {
+    const top = this.scroller.getBoundingClientRect().top;
+    for (const el of this.elem.list.children) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom > top)
+        return { el, top: r.top - top };
+    }
+    return null;
+  }
+
+  row_top(el) {
+    return el.getBoundingClientRect().top - this.scroller.getBoundingClientRect().top;
   }
 
   set_disabled(bool) {
@@ -1559,17 +1586,7 @@ export class Panel {
         return set;
       }
       const h = this.scroller.clientHeight;
-      const t = (s - h) - set;
-
-      this.scroller.scrollTop = t;
-
-      if (window.navigator.userAgent.match(/iP(hone|ad)/i)) {
-        this.scroller.style.overflowY = 'hidden';
-        requestAnimationFrame(() => {
-          this.scroller.style.overflowY = 'visible';
-        });
-      }
-
+      this.set_scroll_top((s - h) - set);
       return set;
     }
 
@@ -1577,5 +1594,17 @@ export class Panel {
     const t = this.scroller.scrollTop;
     const b = s - (t + h);
     return b;
+  }
+
+  // Sets the scroll position; on iOS it stops momentum scrolling first,
+  // which would otherwise carry on from the old position.
+  set_scroll_top(t) {
+    this.scroller.scrollTop = t;
+    if (window.navigator.userAgent.match(/iP(hone|ad)/i)) {
+      this.scroller.style.overflowY = 'hidden';
+      requestAnimationFrame(() => {
+        this.scroller.style.overflowY = 'visible';
+      });
+    }
   }
 }

@@ -28,6 +28,10 @@ import { active_text, describe_agent, signed_in_text } from "./logins.js";
 
 // How often the app checks its session with GET /auth.
 const PING_INTERVAL = 90 * 1000;
+// a status window's channel name: what the API stores its messages and seen
+// marker under, and the name in its panel id. No nick or channel can be
+// "*", so a private chat with someone named status is a panel of its own.
+const STATUS = "*";
 // how long the required-update popover counts down before reloading
 const REQUIRED_UPDATE_MS = 2 * 60 * 1000;
 
@@ -451,7 +455,7 @@ export class App {
     const connection = new Connection(id, host, undefined, server_host, server_port);
     this.connections[id] = connection;
 
-    const panel = this.add_panel("status", connection.id, {status: true});
+    const panel = this.add_panel(STATUS, connection.id, {status: true});
     panel.change_name(host);
     this.update_nav_networks();
     panel.update_topic({value: "status."});
@@ -632,12 +636,12 @@ export class App {
     });
 
     connection.on("status:raw", (conn, message) => {
-      const panel = this.get_panel("status", conn);
+      const panel = this.get_panel(STATUS, conn);
       panel.append(Render(message, {raw: true}));
     });
 
     connection.on("status", (conn, message) => {
-      const panel = this.get_panel("status", conn);
+      const panel = this.get_panel(STATUS, conn);
       panel.append(Render(message));
     });
 
@@ -1258,7 +1262,6 @@ export class App {
     const highlight = panel.id == 'highlights';
     // hidden or collapsed events leave fewer lines to see per row fetched
     const limit = panel.ignore_events || panel.collapse_events ? 150 : 50;
-    const name = panel.type == "status" ? "status" : panel.name;
     let url = panel.backlog_url;
 
     if (msgid)
@@ -2411,7 +2414,7 @@ export class App {
     if (send || force) {
       const parts = [
         "connection", panel.connection,
-        "channel", encodeURIComponent(panel.name), "seen"
+        "channel", encodeURIComponent(panel.channel), "seen"
       ];
 
       this.api.post(`/${parts.join("/")}`, {
@@ -2593,7 +2596,7 @@ export class App {
 
   open_log(panel) {
     const url = `/search/#!/`
-      + `/connection/${encodeURIComponent(panel.connection)}/channel/${encodeURIComponent(panel.name)}`;
+      + `/connection/${encodeURIComponent(panel.connection)}/channel/${encodeURIComponent(panel.channel)}`;
     window.open(url);
   }
 

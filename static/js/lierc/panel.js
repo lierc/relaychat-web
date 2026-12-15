@@ -27,6 +27,9 @@ const NAV_ICONS = { channel: "channel", private: "private", status: "status", se
 export class Panel {
   constructor(opts) {
     this.name = opts.name;
+    // the name the API knows it by: name, or "*" for a status window
+    // (whose name becomes the network's)
+    this.channel = opts.name;
     this.id = opts.id;
     this.type = opts.type;
     this.connection = opts.connection;

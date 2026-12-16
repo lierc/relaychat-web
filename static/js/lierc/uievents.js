@@ -861,9 +861,10 @@ export const UIEvents = function(app) {
     }
 
     app.focused.scroll(() => {
-      const color = getComputedStyle(p).color;
+      const style = getComputedStyle(p);
+      const frame = Embed.frame(embed, { color: style.color, colorScheme: style.colorScheme });
       p.classList.add('open');
-      p.replaceChildren(Embed.frame(embed, color));
+      p.replaceChildren(frame);
     });
 
     let h = p.clientHeight;

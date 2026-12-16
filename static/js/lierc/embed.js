@@ -7,10 +7,17 @@ const NOEMBED = "https://noembed.com";
 // An opened embed, as an iframe of noembed's /frame page: the embed's html
 // and scripts run there, on noembed's origin, with no access to this page,
 // its cookies or its storage, and each in a page of its own. The page
-// reports its height (see the message listener below). color is the text
-// color for plain html.
-Embed.frame = function(embed, color) {
-  const params = new URLSearchParams({ url: embed.url, maxwidth: 450, color });
+// reports its height (see the message listener below). style is the
+// computed style of what it replaces: its color is the text color for
+// plain html, and its color-scheme the page's, since a frame with a
+// different scheme from ours gets an opaque backdrop.
+Embed.frame = function(embed, style) {
+  const params = new URLSearchParams({
+    url: embed.url,
+    maxwidth: 450,
+    color: style.color,
+    scheme: style.colorScheme,
+  });
   const frame = document.createElement('IFRAME');
   frame.className = 'embed-frame';
   frame.src = `${NOEMBED}/frame?${params}`;

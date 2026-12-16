@@ -7,6 +7,7 @@ import { upload_image } from "./upload.js";
 import { open_popover, popover_open } from "./popover.js";
 import { paste_text } from "./paste.js";
 import { LongPress } from "./long-press.js";
+import { Embed } from "./embed.js";
 
 export const UIEvents = function(app) {
   const mac = /^Mac/.test(window.navigator.platform);
@@ -860,20 +861,9 @@ export const UIEvents = function(app) {
     }
 
     app.focused.scroll(() => {
+      const color = getComputedStyle(p).color;
       p.classList.add('open');
-      p.innerHTML = embed.html;
-
-      const head = document.querySelector('head');
-      p.querySelectorAll('script').forEach((el) => {
-        const s = el.parentNode.removeChild(el);
-        const script = document.createElement('SCRIPT');
-        const attrs = s.attributes;
-        for (let i=0; i < attrs.length; i ++) {
-          script.setAttribute(attrs[i].name, attrs[i].value);
-        }
-        script.innerHTML = s.innerHTML;
-        head.appendChild(script);
-      });
+      p.replaceChildren(Embed.frame(embed, color));
     });
 
     let h = p.clientHeight;

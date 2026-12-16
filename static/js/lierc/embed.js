@@ -2,6 +2,37 @@ export const Embed = {
   patterns: []
 };
 
+const NOEMBED = "https://noembed.com";
+
+// An opened embed, as an iframe of noembed's /frame page: the embed's html
+// and scripts run there, on noembed's origin, with no access to this page,
+// its cookies or its storage, and each in a page of its own. The page
+// reports its height (see the message listener below). color is the text
+// color for plain html.
+Embed.frame = function(embed, color) {
+  const params = new URLSearchParams({ url: embed.url, maxwidth: 450, color });
+  const frame = document.createElement('IFRAME');
+  frame.className = 'embed-frame';
+  frame.src = `${NOEMBED}/frame?${params}`;
+  // no top-level navigation; links open in new tabs
+  frame.setAttribute('sandbox',
+    'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation');
+  frame.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture');
+  frame.setAttribute('allowfullscreen', '');
+  return frame;
+};
+
+window.addEventListener('message', (e) => {
+  if (e.origin !== NOEMBED || !Number.isFinite(e.data?.noembed_frame_height))
+    return;
+  for (const frame of document.querySelectorAll('iframe.embed-frame')) {
+    if (frame.contentWindow === e.source) {
+      frame.style.height = `${e.data.noembed_frame_height}px`;
+      return;
+    }
+  }
+});
+
 let embed_id = 0;
 
 Embed.embed_all = function(els, panel) {
